@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --bg: #f8fafc;
+    --card: rgba(255, 255, 255, 0.85);
+    --text: #0f172a;
+    --muted: #475569;
+    --radius: 20px;
+    --primery: #6366f1;
+    --transition: 0.3s ease;
+}
+
+.dark {
+    --bg: #020617;
+    --card: rgba(15, 23, 42, 0.85);
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+header.header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background: var(--bg);
+}
+
+header .logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+header nav a {
+    margin: 0 0.8rem;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text);
+}
+
+header nav a:hover {
+    color: var(--primery);
+}
+
+#themetoggle {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* auth UI */
+.hidden,
+.project-grid.hidden {
+    display: none;
+}
+.auth-overlay{
+    position: fixed;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.auth-overlay.active{
+    display: flex;
+}
+
+.auth-card{
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.auth-form{
+    display: none;
+    flex-direction: column;
+}
+.auth-form.active{
+    display: flex;
+}
+.auth-form h2{
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+.auth-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group,
+.password-group{
+    position: relative;
+    margin-bottom: 1rem;
+}
+.password-group input{
+    width: 100%;
+    padding: 0.9rem 3rem 0.9rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+    margin-bottom: 0;
+}
+ form button.pass-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    transform: translateY(-50%);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+}
+form button.pass-toggle:hover {
+    transform: translateY(-50%);
+}
+.btn.full{
+   width: 100%; 
+}
+.auth-link{
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+}
+.auth-link span{
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primery);
+}
+.auth-msg{
+    margin-top:1rem ;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.auth-msg.success{
+    color:green ;
+}
+.auth-msg.error{
+    color:red ;
+
+}
+header.header { flex-wrap: wrap; gap: 0.8rem; }
+header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+.loginBtn, .logoutBtn {
+    padding: 0.4rem 1rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--primery);
+    color: #fff;
+    cursor: pointer;
+}
+.hidden { display: none; }  /* ከላይኛው style በኋላ Logout ተደብቆ እንዲቆይ */
+
+.auth-overlay { padding: 1rem; }
+.section { scroll-margin-top: 90px; }  /* sticky header ርዕሱን እንዳይሸፍን */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.hero .button {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    color: #fff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--primary);
+    transition: transform var(--transition);
+}
+
+.hero .button:hover {
+    transform: translateY(-3px);
+}
+
+.section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+}
+
+.section > p {
+    max-width: 800px;
+    margin: 0 auto 1rem;
+    line-height: 1.65;
+}
+
+/* skills grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    transition: transform var(--transition);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+}
+
+.skill-card img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1rem;
+    object-fit: contain;
+}
+
+.skill-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+.skill-card p {
+    margin: 0 1rem 1rem 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* projects grid */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    transition: transform var(--transition);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    margin: 1rem 1rem 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.project-card p {
+    margin: 0 1rem 1.25rem;
+    color: var(--muted);
+}
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+form input,
+form textarea {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+form button {
+    background: var(--primary);
+    transition: transform var(--transition);
+    color: #fff;
+    padding: 0.85rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+}
+
+form button:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section h2 {
+        font-size: 1.8rem;
+    }
+}
+
+

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addisu Bishaw | Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ADDISU!&gt;&gt;</div>
+        <nav aria-label="Primary navigation">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <button class="loginBtn" id="loginBtn">Sign In</button>
+
+           <button class="logoutBtn hidden" id="logoutBtn">Logout</button>
+            <button type="button" id="themetoggle" >🌙</button>
+            
+        </nav>
+    </header>
+    
+
+    <main>
+        <!--Auth model-->
+        <div class="auth-overlay" id="authOverlay">
+            <div class="auth-card">
+        <!-- Register -->
+            <form id="registerForm" class="auth-form">
+            <h2>Create Account</h2>
+            <p class="auth-sub">
+                Join my portifolio
+            </p>
+            <input type="text" id="regName" placeholder="full name" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <div class="input-group password-group">
+                <input type="password" id="regPassword" placeholder="password" required>
+                <button type="button" class="pass-toggle">e</button>
+            </div>
+            <button type="submit" class="btn full">Register</button>
+            <p class="auth-link">Already have an account?<span data-switch="login">Login</span></p>
+            <div class="auth-msg" id="registerMsg"></div>
+        </form>
+        <!-- login -->
+         <form id="loginForm" class="auth-form active">
+            <h2>Welcome Back</h2>
+            <p class="auth-sub">
+                Login to access your dashboard
+            </p>
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <div class="input-group password-group">
+             <input type="password" name="" id="loginpassword" placeholder="password" required>
+             <button type="button" class="pass-toggle">👁</button>
+             
+
+            </div>
+            <button type="submit" class="btn full">Login</button>
+            <p class="auth-link">No account? <span data-switch="register">Register</span></p>
+            <p class="auth-link" data-switch="forgot"><span>Forgot password</span></p>
+            <div class="auth-msg" id="loginMsg"></div>
+         </form>
+          
+           <!-- password forgot -->
+            <form id="forgotForm" class="auth-form">
+                <h2>Password Reset</h2>
+                <p class="auth-sub">We'll reset your password</p>
+                <input type="email" id="forgotEmail" placeholder="Register your email" required>
+                <button type="submit" class="btn full">Reset password</button>
+                <p class="auth-link"><span data-switch="login">Back to Login</span></p>
+                <div class="auth-msg" id="forgotmsg"></div>
+            </form>
+
+
+
+
+
+        </div>
+        </div>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <img src="./image/image.png" alt="Portrait of Addisu Bishaw" class="hero-img">
+                <h1>Hello, I'm <span>Addisu</span></h1>
+                <p>Frontend Developer (HTML, CSS, JavaScript)</p>
+                <a href="#projects" class="button" id="btn">View My Work</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Me</h2>
+            <p>
+                I'm <strong>Addisu Bishaw</strong>, a 3rd-year Computer Science
+                student at <strong>Debre Markos University</strong>, Ethiopia.
+                My journey into technology started with a curiosity about how
+                software shapes the world around us — and that curiosity has
+                grown into a genuine passion for building things on the web.
+            </p>
+            <p>
+                I am deeply interested in <strong>software development</strong>,
+                <strong>web technologies</strong>, and <strong>problem-solving</strong>.
+                Whether it's designing a clean user interface, writing efficient
+                back-end logic, or optimising a database query, I enjoy every
+                layer of the stack.
+            </p>
+            <p>
+                My goal is to become a skilled <strong>Full-Stack Web Developer</strong>
+                who contributes to meaningful projects. I am actively looking for
+                internship opportunities where I can apply my academic knowledge,
+                grow professionally, and collaborate with experienced teams.
+            </p>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <img src="./image/HTML.jpg" alt="HTML5 logo">
+                    <h3>HTML</h3>
+                    <p>Semantic markup for clean, accessible structure.</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="./image/CSS.png" alt="CSS3 logo">
+                    <h3>CSS</h3>
+                    <p>Flexbox, Grid, animations, and responsive design.</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="./image/js.png" alt="JavaScript logo">
+                    <h3>JavaScript</h3>
+                    <p>DOM manipulation, ES6+, and async programming.</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="./image/java.jpg" alt="Java logo">
+                    <h3>OOP</h3>
+                    <p>Encapsulation, inheritance, polymorphism, and design patterns.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>Register to Visite Lists of Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <img src="./image/project1.png" alt="Screenshot of Portfolio Website">
+                    <h3>Portfolio Website</h3>
+                    <p>Professional personal website built with HTML, CSS, and JavaScript.</p>
+                </div>
+
+                <div class="project-card">
+                    <img src="./image/project2.png" alt="Screenshot of Dormitory Management System">
+                    <h3>Dormitory Management System</h3>
+                    <p>Dormitory management system built with HTML, CSS, JavaScript, and JSON.</p>
+                </div>
+            </div>
+        </section>
+
+                <section id="contact" class="section">
+            <h2>Contact Me</h2>
+            <form action="" id="contactform">
+                <input type="text" name="name" placeholder="Your name" required>
+                <input type="email" name="email" placeholder="Your email" required>
+                <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+                <p id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Addisu Bishaw. All rights reserved.
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
