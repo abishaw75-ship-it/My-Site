@@ -1,9 +1,15 @@
 const toggle = document.getElementById("themetoggle");
 const body = document.body;
 
+function updateThemeIcon() {
+    if (!toggle) return;
+    toggle.textContent = body.classList.contains("dark") ? "☀️" : "🌙";
+}
+
 if (localStorage.getItem("theme") === "dark") {
     body.classList.add("dark");
 }
+updateThemeIcon();
 
 if (toggle) {
     toggle.addEventListener("click", () => {
@@ -12,10 +18,13 @@ if (toggle) {
             "theme",
             body.classList.contains("dark") ? "dark" : "light"
         );
+        updateThemeIcon();
     });
 }
 
+// Contact form
 const contactForm = document.getElementById("contactform");
+const formStatus = document.getElementById("formStatus");
 
 if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
@@ -26,122 +35,172 @@ if (contactForm) {
         const message = contactForm.elements.message.value.trim();
 
         if (!name || !email || !message) {
+            if (formStatus) {
+                formStatus.textContent = "Please fill in all fields.";
+                formStatus.style.color = "#dc2626";
+            }
             return;
         }
 
-        alert(`Thank you, ${name}! Your message has been received.`);
+        if (formStatus) {
+            formStatus.textContent = `Thank you, ${name}! Your message has been received.`;
+            formStatus.style.color = "#16a34a";
+        }
         contactForm.reset();
     });
 }
-// Auth elements
-const overlay= document.getElementById("authOverlay");
-const registerForm= document.getElementById("registerForm");
-const loginForm= document.getElementById("loginForm");
-const forgotForm= document.getElementById("forgotForm");
-const registerMsg= document.getElementById("registerMsg");
-const loginMsg= document.getElementById("loginMsg");
-const forgotMsg= document.getElementById("forgotmsg");
-// for tarrgeted projectsGrid  
-const projectsGrid= document.querySelector(".project-grid");
 
-// Form switch
-function showForm(formId){
-registerForm.classList.remove("active");
-loginForm.classList.remove("active");
-forgotForm.classList.remove("active");
-document.getElementById(formId).classList.add("active");
-overlay.style.display = "flex";
+// Auth elements
+const overlay = document.getElementById("authOverlay");
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+const forgotForm = document.getElementById("forgotForm");
+const registerMsg = document.getElementById("registerMsg");
+const loginMsg = document.getElementById("loginMsg");
+const forgotMsg = document.getElementById("forgotmsg");
+const projectsGrid = document.querySelector(".project-grid");
+const projectsHeading = document.getElementById("projectsHeading");
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function getSavedUser() {
+    try {
+        return JSON.parse(localStorage.getItem("user"));
+    } catch {
+        return null;
+    }
 }
 
-document.querySelectorAll("[data-switch]").forEach((link)=>{
-    link.addEventListener("click",()=>showForm(link.dataset.switch + "Form")) 
-})
-// password show or hide
-document.querySelectorAll(".pass-toggle").forEach((btn)=>{
-    btn.addEventListener("click",()=>{
-        const input = btn.previousElementSibling;
-        const cursorPos=input.selectionStart;
-        if (input.type === "password") {
-    input.type = "text";
-    btn.textContent = "e";
-} else {
-    input.type = "password";
-    btn.textContent = "👁";
+function openModal(formId) {
+    [registerForm, loginForm, forgotForm].forEach((form) => {
+        if (form) form.classList.remove("active");
+    });
 
-        }
-       input.focus();
-       input.setSelectionRange(cursorPos,cursorPos);
+    const targetForm = document.getElementById(formId);
+    if (targetForm) targetForm.classList.add("active");
+
+    if (overlay) {
+        overlay.classList.add("active");
+        overlay.style.display = "flex";
+    }
+}
+
+function closeModal() {
+    if (overlay) {
+        overlay.classList.remove("active");
+        overlay.style.display = "none";
+    }
+}
+
+document.querySelectorAll("[data-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+        openModal(`${link.dataset.switch}Form`);
     });
 });
 
-// registerForm
-registerForm.addEventListener("submit",(e)=>{
-    e.preventDefault();
-    const user={
-    name: document.getElementById("regName").value.trim(),
-    email: document.getElementById("regEmail").value.trim(),
-    password: document.getElementById("regPassword").value.trim(),
-    };
-if(!user.email || !user.password){
-    registerMsg.textContent = "All fields are required";
-    registerMsg.className = "auth-msg error";
-    return;
-}
-localStorage.setItem("user", JSON.stringify(user));
-registerMsg.textContent = "Registration Successfull redirecting to login"
-registerMsg.className = "auth-msg success"
-setTimeout(()=>showForm("loginForm"),1200);
+// Password show or hide
+document.querySelectorAll(".pass-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const input = btn.previousElementSibling;
+        if (!input) return;
 
+        const cursorPos = input.selectionStart;
+        if (input.type === "password") {
+            input.type = "text";
+            btn.textContent = "🙈";
+        } else {
+            input.type = "password";
+            btn.textContent = "👁";
+        }
+
+        input.focus();
+        if (cursorPos !== null) {
+            input.setSelectionRange(cursorPos, cursorPos);
+        }
+    });
 });
-// login
 
+// Register
+if (registerForm) {
+    registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = {
+            name: document.getElementById("regName").value.trim(),
+            email: document.getElementById("regEmail").value.trim().toLowerCase(),
+            password: document.getElementById("regPassword").value.trim(),
+        };
 
-const loginBtn = document.getElementById("loginBtn");
-const logoutBtn = document.getElementById("logoutBtn"); // remove the space in the HTML id
+        if (!user.name || !user.email || !user.password) {
+            registerMsg.textContent = "All fields are required.";
+            registerMsg.className = "auth-msg error";
+            return;
+        }
+
+        localStorage.setItem("user", JSON.stringify(user));
+        registerMsg.textContent = "Registration successful! Redirecting to login...";
+        registerMsg.className = "auth-msg success";
+        registerForm.reset();
+        setTimeout(() => openModal("loginForm"), 1200);
+    });
+}
 
 function updateUI() {
     const loggedIn = localStorage.getItem("loggedIn") === "true";
-    loginBtn.classList.toggle("hidden", loggedIn);
-    logoutBtn.classList.toggle("hidden", !loggedIn);
-    projectsGrid.classList.toggle("hidden", !loggedIn); // delete if projects should be public
+    if (loginBtn) loginBtn.classList.toggle("hidden", loggedIn);
+    if (logoutBtn) logoutBtn.classList.toggle("hidden", !loggedIn);
+    if (projectsGrid) projectsGrid.classList.toggle("hidden", !loggedIn);
+    if (projectsHeading) {
+        projectsHeading.textContent = loggedIn
+            ? "Projects"
+            : "Register to Visit List of Projects";
+    }
 }
 
-loginBtn.addEventListener("click", () => showForm("loginForm"));
+if (loginBtn) {
+    loginBtn.addEventListener("click", () => openModal("loginForm"));
+}
 
-// click the dark background to close
-overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) overlay.style.display = "none";
-});
+if (overlay) {
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeModal();
+    });
+}
 
-loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginpassword").value.trim();
-    const user = JSON.parse(localStorage.getItem("user"));
+// Login
+if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginpassword").value.trim();
+        const user = getSavedUser();
 
-    if (!user || user.email !== email || user.password !== password) {
-        loginMsg.textContent = "Wrong email or password";
-        loginMsg.className = "auth-msg error";
-        return;
-    }
+        if (!user || user.email !== email || user.password !== password) {
+            loginMsg.textContent = "Wrong email or password.";
+            loginMsg.className = "auth-msg error";
+            return;
+        }
 
-    localStorage.setItem("loggedIn", "true");
-    loginForm.reset();
-    loginMsg.textContent = "";
-    overlay.style.display = "none";
-    updateUI();
-});
+        localStorage.setItem("loggedIn", "true");
+        loginForm.reset();
+        loginMsg.textContent = "";
+        closeModal();
+        updateUI();
+    });
+}
 
-logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("loggedIn");
-    updateUI();
-});
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("loggedIn");
+        updateUI();
+    });
+}
 
-// forgotForm
-forgotForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    forgotMsg.textContent = "password Resent link sent to your email.";
-    forgotMsg.className = "auth-msg";
-});
+if (forgotForm) {
+    forgotForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        forgotMsg.textContent = "Demo only: no reset email is sent.";
+        forgotMsg.className = "auth-msg";
+    });
+}
 
 updateUI();
